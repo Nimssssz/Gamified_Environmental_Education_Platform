@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import RecyclingGame from "../games/RecyclingGame";
 
 /**
@@ -69,6 +70,7 @@ const initialModules = [
 ];
 
 export default function LandingPage() {
+  const router = useRouter();
   const [modules, setModules] = useState(initialModules);
   const [points, setPoints] = useState(0); // Initialize points to 0 on the server
   const [activeModuleIdx, setActiveModuleIdx] = useState(0);
@@ -140,6 +142,15 @@ export default function LandingPage() {
     }
   };
 
+  const handleLogout = () => {
+    // Clear only session/progress data, keep profile for re-login
+    localStorage.removeItem("points");
+    localStorage.removeItem("isLoggedIn");
+    // Keep profile/credentials so user can login again
+    // Redirect to login page
+    router.push("/login");
+  };
+
   const offsets = [
     "ml-0 md:ml-0",
     "ml-10 md:ml-20",
@@ -172,9 +183,12 @@ export default function LandingPage() {
           <a href="/profile" className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-gray-800">
             👤 Profile
           </a>
-          <a href="/shop" className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-gray-800">
-            🛒 Shop
-          </a>
+          <button
+            onClick={handleLogout}
+            className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-red-900 hover:text-red-200 transition w-full text-left"
+          >
+            🚪 Logout
+          </button>
         </nav>
       </aside>
 
@@ -238,10 +252,6 @@ export default function LandingPage() {
         <a href="/profile" className="flex flex-col items-center text-xs text-gray-200">
           <span>👤</span>
           <span>Profile</span>
-        </a>
-        <a href="/shop" className="flex flex-col items-center text-xs text-gray-200">
-          <span>🛒</span>
-          <span>Shop</span>
         </a>
       </div>
 

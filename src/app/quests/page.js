@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 /**
  * Custom hook to force dark mode.
@@ -60,6 +61,7 @@ const hackathons = [
 ];
 
 export default function QuestsPage() {
+  const router = useRouter();
   useTheme();
   return (
     <div className="flex min-h-screen bg-gray-900 text-gray-100">
@@ -97,12 +99,16 @@ export default function QuestsPage() {
           >
             👤 Profile
           </a>
-          <a
-            href="/shop"
-            className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-gray-800"
+          <button
+            onClick={() => {
+              localStorage.removeItem("points");
+              localStorage.removeItem("isLoggedIn");
+              router.push("/login");
+            }}
+            className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-red-900 hover:text-red-200 transition w-full text-left"
           >
-            🛒 Shop
-          </a>
+            🚪 Logout
+          </button>
         </nav>
       </aside>
 
@@ -135,10 +141,6 @@ export default function QuestsPage() {
         <a href="/profile" className="flex flex-col items-center text-xs text-gray-200 p-2">
           <span>👤</span>
           <span>Profile</span>
-        </a>
-        <a href="/shop" className="flex flex-col items-center text-xs text-gray-200 p-2">
-          <span>🛒</span>
-          <span>Shop</span>
         </a>
       </div>
 

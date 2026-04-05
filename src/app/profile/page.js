@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 /**
@@ -19,6 +20,7 @@ const MODULES = [
 ];
 
 export default function ProfilePage() {
+  const router = useRouter();
   useTheme();
   const [media, setMedia] = useState([]);
   const [profile, setProfile] = useState({
@@ -88,7 +90,16 @@ export default function ProfilePage() {
           <a href="/leaderboards" className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-gray-800">🏆 Leaderboards</a>
           <a href="/quests" className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-gray-800">🎯 Quests</a>
           <a href="/profile" className="flex items-center gap-2 px-3 py-2 rounded-md bg-green-900 text-green-200 font-semibold">👤 Profile</a>
-          <a href="/shop" className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-gray-800">🛒 Shop</a>
+          <button
+            onClick={() => {
+              localStorage.removeItem("points");
+              localStorage.removeItem("isLoggedIn");
+              router.push("/login");
+            }}
+            className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-red-900 hover:text-red-200 transition w-full text-left"
+          >
+            🚪 Logout
+          </button>
         </nav>
       </aside>
 

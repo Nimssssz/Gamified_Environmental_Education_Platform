@@ -92,12 +92,6 @@ export default function ShopPage() {
           >
             👤 Profile
           </a>
-          <a
-            href="/shop"
-            className="flex items-center gap-2 px-3 py-2 rounded-md bg-green-900 text-green-200 font-semibold"
-          >
-            🛒 Shop
-          </a>
         </nav>
       </aside>
 
@@ -139,10 +133,6 @@ export default function ShopPage() {
         <a href="/profile" className="flex flex-col items-center text-xs text-gray-200 p-2">
           <span>👤</span>
           <span>Profile</span>
-        </a>
-        <a href="/shop" className="flex flex-col items-center text-xs text-green-400 font-semibold p-2">
-          <span>🛒</span>
-          <span>Shop</span>
         </a>
       </div>
 

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 /**
  * Custom hook to force dark mode.
@@ -52,6 +53,7 @@ const getMedal = (rank) => {
 
 export default function LeaderboardPage() {
   useTheme();
+  const router = useRouter();
   const [filters, setFilters] = useState({
     all: true,
     myState: false,
@@ -117,12 +119,16 @@ export default function LeaderboardPage() {
           >
             👤 Profile
           </a>
-          <a
-            href="/shop"
-            className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-gray-800"
+          <button
+            onClick={() => {
+              localStorage.removeItem("points");
+              localStorage.removeItem("isLoggedIn");
+              router.push("/login");
+            }}
+            className="flex items-center gap-2 px-3 py-2 rounded-md text-gray-300 hover:bg-red-900 hover:text-red-200 transition w-full text-left"
           >
-            🛒 Shop
-          </a>
+            🚪 Logout
+          </button>
         </nav>
       </aside>
 
